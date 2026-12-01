@@ -8,7 +8,7 @@ export type GraphAction =
   | { type: 'ADD_EDGE'; source: number; target: number }
   | { type: 'REMOVE_EDGE'; source: number; target: number }
   | { type: 'RESET' }
-  | { type: 'LOAD_K4' }
+  | { type: 'LOAD_PRESET'; graph: GraphState }
 
 export function bitstringToPartitions(
   bitstring: string,

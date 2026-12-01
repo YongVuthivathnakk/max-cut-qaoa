@@ -1,37 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# max-cut-qaoa (frontend)
 
-## Getting Started
+Next.js 16 app that runs QAOA on Max-Cut through the backend and compares it head-to-head with Goemans-Williamson,
+with optional toy-noise simulation and error mitigation.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun dev            # http://localhost:3000, expects the backend on http://localhost:8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_API_URL` in `.env.local` points at the backend.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API types
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All request/response types come from `lib/openapi.d.ts`, generated from the backend schema:
 
-## Learn More
+```bash
+bun run gen:api    # backend must be running
+```
 
-To learn more about Next.js, take a look at the following resources:
+Do not edit `lib/openapi.d.ts` by hand. `lib/api.ts` only re-exports those types and holds the fetch wrappers.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` (`components/pages/AppShell.tsx`): pick a preset graph (K4, 4-cycle, paper 5-node graph), set QAOA depth,
+  restarts and seed, optionally enable noise (presets, shots, mitigation, objective), then Solve.
+- `/results` (`components/pages/ResultsClient.tsx`): QAOA vs Goemans-Williamson, the partition each method found,
+  and with noise a ratio ladder (ideal / noisy / mitigated), probability overlay, ZNE fit, gate counts and an
+  on-demand sweep over depth or error rate.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# max-cut-qaoa
+Results are passed between pages through `sessionStorage` (`lib/session-keys.ts`), so they live only in the
+current tab. Charts are plain SVG (no chart library) and each has a "Show data table" text version.
