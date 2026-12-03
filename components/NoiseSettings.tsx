@@ -83,7 +83,6 @@ export default function NoiseSettings({
 }: Props) {
   const blockers = [
     nodeCount > 8 && `the graph has ${nodeCount} nodes (max 8: the density matrix grows as 4^n)`,
-    p > 3 && `p = ${p} (max 3 with noise)`,
   ].filter(Boolean) as string[];
   const active = enabled && blockers.length === 0;
   const activePreset = NOISE_PRESETS.find(
