@@ -12,6 +12,7 @@ import NoiseSettings, { NOISE_PRESETS } from "../NoiseSettings";
 import { REQUEST_KEY, RESULT_KEY } from "@/lib/session-keys";
 
 const ALGORITHMS = ["qaoa", "goemans_williamson"];
+const MAX_RESTARTS = 20;
 const MAX_NOISY_RESTARTS = 10;
 
 function graphReducer(state: GraphState, action: GraphAction): GraphState {
@@ -78,7 +79,7 @@ export default function AppShell() {
   const [objective, setObjective] = useState<ObjectiveConfig>(DEFAULT_OBJECTIVE);
 
   const preset = GRAPH_PRESETS.find((g) => g.id === presetId) ?? GRAPH_PRESETS[0];
-  const noiseActive = noiseEnabled && graph.nodes.length <= 8 && p <= 3;
+  const noiseActive = noiseEnabled && graph.nodes.length <= 8;
 
   function selectPreset(id: string) {
     const next = GRAPH_PRESETS.find((g) => g.id === id);
@@ -153,7 +154,7 @@ export default function AppShell() {
           setP={setP}
           restarts={restarts}
           setRestarts={setRestarts}
-          maxRestarts={noiseEnabled ? MAX_NOISY_RESTARTS : 100}
+          maxRestarts={noiseEnabled ? MAX_NOISY_RESTARTS : MAX_RESTARTS}
           seed={seed}
           setSeed={setSeed}
           onSolve={handleSolve}

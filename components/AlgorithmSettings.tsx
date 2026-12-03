@@ -46,9 +46,9 @@ export default function AlgorithmSettings({
               id="param-p"
               type="number"
               min={1}
-              max={5}
+              max={3}
               value={p}
-              onChange={e => setP(Math.max(1, Math.min(5, parseInt(e.target.value) || 1)))}
+              onChange={e => setP(Math.max(1, Math.min(3, parseInt(e.target.value) || 1)))}
             />
           </div>
           <div className="flex flex-col gap-1.5">

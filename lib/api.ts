@@ -25,13 +25,23 @@ export type SweepPoint       = components["schemas"]["SweepPoint"];
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+/** Turns an error response into a readable message: FastAPI sends {detail: string} or {detail: [{msg}]} for 422. */
+async function apiError(res: Response): Promise<Error> {
+  const body = await res.json().catch(() => null);
+  const detail = body?.detail;
+  const message = Array.isArray(detail)
+    ? detail.map((d: { msg?: string }) => d.msg?.replace(/^Value error, /, "")).filter(Boolean).join("; ")
+    : typeof detail === "string" ? detail : res.statusText;
+  return new Error(`${message || "Request failed"} (HTTP ${res.status})`);
+}
+
 export async function solveProblem(req: SolveRequest): Promise<SolveResponse> {
   const res = await fetch(`${API_URL}/api/solve`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(req),
   });
-  if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw await apiError(res);
   return res.json() as Promise<SolveResponse>;
 }
 
@@ -42,6 +52,6 @@ export async function sweepNoise(req: SweepRequest, signal?: AbortSignal): Promi
     body: JSON.stringify(req),
     signal,
   });
-  if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw await apiError(res);
   return res.json() as Promise<SweepResponse>;
 }
