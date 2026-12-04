@@ -3,25 +3,25 @@
 
 import type { components } from "./openapi";
 
-export type GraphInfo        = components["schemas"]["GraphInfo"];
-export type QAOAResult       = components["schemas"]["QAOAResult"];
-export type ClassicalResult  = components["schemas"]["ClassicalResult"];
-export type SolveRequest     = components["schemas"]["SolveRequest"];
-export type SolveResponse    = components["schemas"]["SolveResponse"];
+export type GraphInfo = components["schemas"]["GraphInfo"];
+export type QAOAResult = components["schemas"]["QAOAResult"];
+export type ClassicalResult = components["schemas"]["ClassicalResult"];
+export type SolveRequest = components["schemas"]["SolveRequest"];
+export type SolveResponse = components["schemas"]["SolveResponse"];
 
 // Noise types
-export type NoiseConfig      = components["schemas"]["NoiseConfig"];
+export type NoiseConfig = components["schemas"]["NoiseConfig"];
 export type MitigationConfig = components["schemas"]["MitigationConfig"];
-export type ObjectiveConfig  = components["schemas"]["ObjectiveConfig"];
-export type NoiseResult      = components["schemas"]["NoiseResult"];
-export type NoisePoint       = components["schemas"]["NoisePoint"];
-export type MitigatedPoint   = components["schemas"]["MitigatedPoint"];
-export type ZneDetail        = components["schemas"]["ZneDetail"];
-export type GateCount        = components["schemas"]["GateCount"];
-export type CvarResult       = components["schemas"]["CvarResult"];
-export type SweepRequest     = components["schemas"]["NoiseSweepRequest"];
-export type SweepResponse    = components["schemas"]["SweepResponse"];
-export type SweepPoint       = components["schemas"]["SweepPoint"];
+export type ObjectiveConfig = components["schemas"]["ObjectiveConfig"];
+export type NoiseResult = components["schemas"]["NoiseResult"];
+export type NoisePoint = components["schemas"]["NoisePoint"];
+export type MitigatedPoint = components["schemas"]["MitigatedPoint"];
+export type ZneDetail = components["schemas"]["ZneDetail"];
+export type GateCount = components["schemas"]["GateCount"];
+export type CvarResult = components["schemas"]["CvarResult"];
+export type SweepRequest = components["schemas"]["NoiseSweepRequest"];
+export type SweepResponse = components["schemas"]["SweepResponse"];
+export type SweepPoint = components["schemas"]["SweepPoint"];
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -30,8 +30,13 @@ async function apiError(res: Response): Promise<Error> {
   const body = await res.json().catch(() => null);
   const detail = body?.detail;
   const message = Array.isArray(detail)
-    ? detail.map((d: { msg?: string }) => d.msg?.replace(/^Value error, /, "")).filter(Boolean).join("; ")
-    : typeof detail === "string" ? detail : res.statusText;
+    ? detail
+        .map((d: { msg?: string }) => d.msg?.replace(/^Value error, /, ""))
+        .filter(Boolean)
+        .join("; ")
+    : typeof detail === "string"
+      ? detail
+      : res.statusText;
   return new Error(`${message || "Request failed"} (HTTP ${res.status})`);
 }
 

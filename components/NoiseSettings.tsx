@@ -34,8 +34,7 @@ function runtimeHint(n: number, edges: number, p: number, restarts: number, zne:
   return "several minutes";
 }
 
-const inputCls =
-  "w-full rounded-md border border-input bg-background px-2 py-1 text-sm disabled:opacity-50";
+const inputCls = "w-full rounded-md border border-input bg-background px-2 py-1 text-sm disabled:opacity-50";
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
   return (
@@ -51,14 +50,31 @@ function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; ch
 function Check({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <label className="flex items-center gap-2 cursor-pointer select-none">
-      <input type="checkbox" className="accent-primary" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input
+        type="checkbox"
+        className="accent-primary"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+      />
       <span className="text-sm">{label}</span>
     </label>
   );
 }
 
-function Num({ id, value, min, max, step, onChange }: {
-  id: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void;
+function Num({
+  id,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+}: {
+  id: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (v: number) => void;
 }) {
   return (
     <input
@@ -75,11 +91,18 @@ function Num({ id, value, min, max, step, onChange }: {
 }
 
 export default function NoiseSettings({
-  enabled, onEnabledChange,
-  noise, onNoiseChange,
-  mitigation, onMitigationChange,
-  objective, onObjectiveChange,
-  nodeCount, edgeCount, p, restarts,
+  enabled,
+  onEnabledChange,
+  noise,
+  onNoiseChange,
+  mitigation,
+  onMitigationChange,
+  objective,
+  onObjectiveChange,
+  nodeCount,
+  edgeCount,
+  p,
+  restarts,
 }: Props) {
   const blockers = [
     nodeCount > 8 && `the graph has ${nodeCount} nodes (max 8: the density matrix grows as 4^n)`,
@@ -125,16 +148,34 @@ export default function NoiseSettings({
               ))}
             </div>
             <Row label="p₁ (1-qubit depolarizing)" htmlFor="noise-p1">
-              <Num id="noise-p1" value={noise.p1} min={0} max={0.05} step={0.0005}
-                onChange={(v) => onNoiseChange({ ...noise, p1: v })} />
+              <Num
+                id="noise-p1"
+                value={noise.p1}
+                min={0}
+                max={0.05}
+                step={0.0005}
+                onChange={(v) => onNoiseChange({ ...noise, p1: v })}
+              />
             </Row>
             <Row label="p₂ (per RZZ ≈ 2 CNOTs)" htmlFor="noise-p2">
-              <Num id="noise-p2" value={noise.p2} min={0} max={0.2} step={0.001}
-                onChange={(v) => onNoiseChange({ ...noise, p2: v })} />
+              <Num
+                id="noise-p2"
+                value={noise.p2}
+                min={0}
+                max={0.2}
+                step={0.001}
+                onChange={(v) => onNoiseChange({ ...noise, p2: v })}
+              />
             </Row>
             <Row label="Readout bit-flip" htmlFor="noise-readout">
-              <Num id="noise-readout" value={noise.readout} min={0} max={0.2} step={0.005}
-                onChange={(v) => onNoiseChange({ ...noise, readout: v })} />
+              <Num
+                id="noise-readout"
+                value={noise.readout}
+                min={0}
+                max={0.2}
+                step={0.005}
+                onChange={(v) => onNoiseChange({ ...noise, readout: v })}
+              />
             </Row>
             <Row label="Shots" htmlFor="noise-shots">
               <div className="flex items-center gap-2">
@@ -159,8 +200,12 @@ export default function NoiseSettings({
               </div>
             </Row>
             <Row label="Train on" htmlFor="noise-train">
-              <select id="noise-train" className={inputCls} value={noise.train_on ?? "noisy"}
-                onChange={(e) => onNoiseChange({ ...noise, train_on: e.target.value as "noisy" | "ideal" })}>
+              <select
+                id="noise-train"
+                className={inputCls}
+                value={noise.train_on ?? "noisy"}
+                onChange={(e) => onNoiseChange({ ...noise, train_on: e.target.value as "noisy" | "ideal" })}
+              >
                 <option value="noisy">Noisy objective (like real hardware)</option>
                 <option value="ideal">Ideal, then run on noisy device</option>
               </select>
@@ -169,16 +214,29 @@ export default function NoiseSettings({
 
           <div className="flex flex-col gap-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Mitigation</span>
-            <Check checked={mitigation.readout ?? false} label="Readout correction"
-              onChange={(v) => onMitigationChange({ ...mitigation, readout: v })} />
-            <Check checked={mitigation.zne ?? false} label="Zero-noise extrapolation (ZNE, folds 1×/3×/5×)"
-              onChange={(v) => onMitigationChange({ ...mitigation, zne: v })} />
+            <Check
+              checked={mitigation.readout ?? false}
+              label="Readout correction"
+              onChange={(v) => onMitigationChange({ ...mitigation, readout: v })}
+            />
+            <Check
+              checked={mitigation.zne ?? false}
+              label="Zero-noise extrapolation (ZNE, folds 1×/3×/5×)"
+              onChange={(v) => onMitigationChange({ ...mitigation, zne: v })}
+            />
             {mitigation.zne && (
               <Row label="ZNE fit" htmlFor="zne-method">
-                <select id="zne-method" className={inputCls} value={mitigation.zne_method ?? "richardson"}
-                  onChange={(e) => onMitigationChange({
-                    ...mitigation, zne_method: e.target.value as "linear" | "richardson" | "exponential",
-                  })}>
+                <select
+                  id="zne-method"
+                  className={inputCls}
+                  value={mitigation.zne_method ?? "richardson"}
+                  onChange={(e) =>
+                    onMitigationChange({
+                      ...mitigation,
+                      zne_method: e.target.value as "linear" | "richardson" | "exponential",
+                    })
+                  }
+                >
                   <option value="richardson">Richardson (polynomial)</option>
                   <option value="linear">Linear</option>
                   <option value="exponential">Exponential</option>
@@ -190,23 +248,33 @@ export default function NoiseSettings({
           <div className="flex flex-col gap-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Objective</span>
             <Row label="Optimize" htmlFor="obj-type">
-              <select id="obj-type" className={inputCls} value={objective.type ?? "mean"}
-                onChange={(e) => onObjectiveChange({ ...objective, type: e.target.value as "mean" | "cvar" })}>
+              <select
+                id="obj-type"
+                className={inputCls}
+                value={objective.type ?? "mean"}
+                onChange={(e) => onObjectiveChange({ ...objective, type: e.target.value as "mean" | "cvar" })}
+              >
                 <option value="mean">Mean ⟨C⟩</option>
                 <option value="cvar">CVaR (best α of the mass)</option>
               </select>
             </Row>
             {objective.type === "cvar" && (
               <Row label="α" htmlFor="obj-alpha">
-                <Num id="obj-alpha" value={objective.alpha ?? 1} min={0.05} max={1} step={0.05}
-                  onChange={(v) => onObjectiveChange({ ...objective, alpha: v })} />
+                <Num
+                  id="obj-alpha"
+                  value={objective.alpha ?? 1}
+                  min={0.05}
+                  max={1}
+                  step={0.05}
+                  onChange={(v) => onObjectiveChange({ ...objective, alpha: v })}
+                />
               </Row>
             )}
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Expected runtime: {runtimeHint(nodeCount, edgeCount, p, restarts, mitigation.zne ?? false)}.
-            Restarts are capped at 10 with noise.
+            Expected runtime: {runtimeHint(nodeCount, edgeCount, p, restarts, mitigation.zne ?? false)}. Restarts are
+            capped at 10 with noise.
           </p>
         </div>
       )}

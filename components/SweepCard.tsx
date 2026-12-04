@@ -61,29 +61,49 @@ export default function SweepCard({ request }: { request: SolveRequest }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
-        Re-optimizes QAOA at each point with the same noise and mitigation settings, to find where extra
-        layers stop helping. Each depth also starts from the previous depth&apos;s best angles plus a zero layer.
+        Re-optimizes QAOA at each point with the same noise and mitigation settings, to find where extra layers stop
+        helping. Each depth also starts from the previous depth&apos;s best angles plus a zero layer.
       </p>
       {tooBig ? (
-        <p className="text-sm text-muted-foreground">Sweeps are limited to graphs with at most {MAX_SWEEP_NODES} nodes.</p>
+        <p className="text-sm text-muted-foreground">
+          Sweeps are limited to graphs with at most {MAX_SWEEP_NODES} nodes.
+        </p>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
-          <label htmlFor="sweep-kind" className="text-sm text-muted-foreground">Sweep over</label>
-          <select id="sweep-kind" value={kind} disabled={running}
+          <label htmlFor="sweep-kind" className="text-sm text-muted-foreground">
+            Sweep over
+          </label>
+          <select
+            id="sweep-kind"
+            value={kind}
+            disabled={running}
             onChange={(e) => setKind(e.target.value as "p" | "p2")}
-            className="rounded-md border border-input bg-background px-2 py-1 text-sm">
+            className="rounded-md border border-input bg-background px-2 py-1 text-sm"
+          >
             <option value="p">depth p = 1, 2, 3</option>
             <option value="p2">2-qubit error p₂ (at p = 1)</option>
           </select>
           {running ? (
-            <Button variant="outline" size="sm" onClick={cancel}>Cancel</Button>
+            <Button variant="outline" size="sm" onClick={cancel}>
+              Cancel
+            </Button>
           ) : (
-            <Button size="sm" onClick={run}>Run sweep</Button>
+            <Button size="sm" onClick={run}>
+              Run sweep
+            </Button>
           )}
-          {running && <span className="text-sm text-muted-foreground" role="status">Running…</span>}
+          {running && (
+            <span className="text-sm text-muted-foreground" role="status">
+              Running…
+            </span>
+          )}
         </div>
       )}
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       {result && (
         <SweepChart points={result.data.points} randomGuess={result.data.random_guess_ratio} kind={result.kind} />
       )}

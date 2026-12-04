@@ -21,8 +21,8 @@ export default function GateCountCard({ gates }: { gates: GateCount }) {
       </dl>
       <p className="text-xs text-muted-foreground">
         Why p has a sweet spot: each extra layer adds one RZZ per edge (about 2 CNOTs each) and one RX per qubit.
-        Without noise, more layers never hurt. With noise, every gate adds error, so beyond some depth the
-        extra gates cost more than the extra layer gains.
+        Without noise, more layers never hurt. With noise, every gate adds error, so beyond some depth the extra gates
+        cost more than the extra layer gains.
       </p>
     </div>
   );

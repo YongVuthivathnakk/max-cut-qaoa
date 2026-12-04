@@ -20,9 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <footer className="border-t border-border bg-background/95 backdrop-blur">
           <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-            <span>
-              QAOA Max-Cut Solver — quantum approximate optimization on graphs
-            </span>
+            <span>QAOA Max-Cut Solver — quantum approximate optimization on graphs</span>
             <span className="flex items-center gap-3">
               <span>COBYLA · Pure NumPy · FastAPI</span>
               <span className="opacity-40">|</span>

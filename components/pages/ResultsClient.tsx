@@ -20,7 +20,15 @@ import { REQUEST_KEY, RESULT_KEY } from "@/lib/session-keys";
 
 type Loaded = { result: SolveResponse; request: SolveRequest | null };
 
-function Section({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+function Section({
+  title,
+  children,
+  className = "",
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <Card className={className}>
       <CardHeader className="pb-2">
@@ -49,15 +57,27 @@ function ShotsSummary({ noise, maxCut, optimal }: { noise: NoiseResult; maxCut: 
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
       <dt className="text-muted-foreground">Most frequent bitstring</dt>
-      <dd className="text-right"><span className="font-mono">{mf}</span> <span className="text-xs text-muted-foreground">{mark(optimal.has(mf))}</span></dd>
-      <dt className="text-muted-foreground">{noise.model.shots ? `Best of ${noise.model.shots} shots` : "Best of N shots"}</dt>
+      <dd className="text-right">
+        <span className="font-mono">{mf}</span>{" "}
+        <span className="text-xs text-muted-foreground">{mark(optimal.has(mf))}</span>
+      </dd>
+      <dt className="text-muted-foreground">
+        {noise.model.shots ? `Best of ${noise.model.shots} shots` : "Best of N shots"}
+      </dt>
       <dd className="text-right tabular-nums">
-        {noise.noisy.best_of_shots != null
-          ? <>{noise.noisy.best_of_shots} <span className="text-xs text-muted-foreground">{mark(noise.noisy.best_of_shots === maxCut)}</span></>
-          : <span className="text-muted-foreground">exact mode</span>}
+        {noise.noisy.best_of_shots != null ? (
+          <>
+            {noise.noisy.best_of_shots}{" "}
+            <span className="text-xs text-muted-foreground">{mark(noise.noisy.best_of_shots === maxCut)}</span>
+          </>
+        ) : (
+          <span className="text-muted-foreground">exact mode</span>
+        )}
       </dd>
       <dt className="text-muted-foreground">P(optimal) ideal / noisy</dt>
-      <dd className="text-right tabular-nums">{noise.ideal.p_optimal.toFixed(3)} / {noise.noisy.p_optimal.toFixed(3)}</dd>
+      <dd className="text-right tabular-nums">
+        {noise.ideal.p_optimal.toFixed(3)} / {noise.noisy.p_optimal.toFixed(3)}
+      </dd>
       {readout?.p_optimal != null && (
         <>
           <dt className="text-muted-foreground">P(optimal) readout-mitigated</dt>
@@ -104,7 +124,9 @@ export default function ResultsClient() {
           Results are kept in this browser tab only. Solve a graph on the home page and you will be brought here
           automatically; opening this page directly or in a new tab shows nothing.
         </p>
-        <Link href="/" className="text-sm font-medium text-primary underline underline-offset-4">Go to the solver</Link>
+        <Link href="/" className="text-sm font-medium text-primary underline underline-offset-4">
+          Go to the solver
+        </Link>
       </div>
     );
   }
@@ -125,9 +147,12 @@ export default function ResultsClient() {
           </Button>
           <div className="flex-1 flex items-center gap-3 min-w-0">
             <h1 className="text-lg font-bold truncate">Results</h1>
-            <Badge variant="secondary" className="shrink-0">Max Cut = {graph.max_cut}</Badge>
+            <Badge variant="secondary" className="shrink-0">
+              Max Cut = {graph.max_cut}
+            </Badge>
             <span className="text-sm text-muted-foreground hidden sm:block">
-              {graph.nodes.length} nodes · {graph.edges.length} edges · random guess {(graph.edges.length / 2 / graph.max_cut).toFixed(3)}
+              {graph.nodes.length} nodes · {graph.edges.length} edges · random guess{" "}
+              {(graph.edges.length / 2 / graph.max_cut).toFixed(3)}
             </span>
           </div>
         </div>
@@ -158,7 +183,8 @@ export default function ResultsClient() {
               <ProbabilityChart series={probabilitySeries(qaoa)} optimal={qaoa.optimal_bitstrings} />
               <p className="mt-3 text-xs text-muted-foreground">
                 Noise-free optimum: γ = [{qaoa.params.gamma.map((v) => v.toFixed(3)).join(", ")}], β = [
-                {qaoa.params.beta.map((v) => v.toFixed(3)).join(", ")}] · {qaoa.optimal_bitstrings.length} optimal bitstrings
+                {qaoa.params.beta.map((v) => v.toFixed(3)).join(", ")}] · {qaoa.optimal_bitstrings.length} optimal
+                bitstrings
               </p>
             </Section>
             <Section title="Partition heatmap">
@@ -169,11 +195,14 @@ export default function ResultsClient() {
 
         {noise && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-            {zneEntries.map((m) => m.zne && (
-              <Section key={m.name} title={m.name === "zne" ? "ZNE extrapolation" : "Readout + ZNE extrapolation"}>
-                <ZneChart zne={m.zne} idealCut={noise.ideal.expected_cut} />
-              </Section>
-            ))}
+            {zneEntries.map(
+              (m) =>
+                m.zne && (
+                  <Section key={m.name} title={m.name === "zne" ? "ZNE extrapolation" : "Readout + ZNE extrapolation"}>
+                    <ZneChart zne={m.zne} idealCut={noise.ideal.expected_cut} />
+                  </Section>
+                ),
+            )}
             <Section title="Gate counts">
               <GateCountCard gates={noise.gate_counts} />
             </Section>

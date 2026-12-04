@@ -57,10 +57,19 @@ function graphReducer(state: GraphState, action: GraphAction): GraphState {
 
 const TYPICAL = NOISE_PRESETS[1];
 const DEFAULT_NOISE: NoiseConfig = {
-  p1: TYPICAL.p1, p2: TYPICAL.p2, readout: TYPICAL.readout,
-  shots: 4096, train_on: "noisy", shot_noise_in_optimizer: false,
+  p1: TYPICAL.p1,
+  p2: TYPICAL.p2,
+  readout: TYPICAL.readout,
+  shots: 4096,
+  train_on: "noisy",
+  shot_noise_in_optimizer: false,
 };
-const DEFAULT_MITIGATION: MitigationConfig = { readout: true, zne: true, zne_factors: [1, 3, 5], zne_method: "richardson" };
+const DEFAULT_MITIGATION: MitigationConfig = {
+  readout: true,
+  zne: true,
+  zne_factors: [1, 3, 5],
+  zne_method: "richardson",
+};
 const DEFAULT_OBJECTIVE: ObjectiveConfig = { type: "mean", alpha: 1.0 };
 
 export default function AppShell() {
@@ -178,7 +187,10 @@ export default function AppShell() {
         </AlgorithmSettings>
 
         {error && (
-          <div role="alert" className="w-full rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive text-left">
+          <div
+            role="alert"
+            className="w-full rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive text-left"
+          >
             {error}
           </div>
         )}
