@@ -1,9 +1,9 @@
-'use client'
+"use client";
 
 interface Props {
-  caption: string
-  columns: string[]
-  rows: (string | number)[][]
+  caption: string;
+  columns: string[];
+  rows: (string | number)[][];
 }
 
 /** Collapsible text version of a chart, for screen readers and exact values. */
@@ -35,5 +35,5 @@ export default function DataTable({ caption, columns, rows }: Props) {
         </tbody>
       </table>
     </details>
-  )
+  );
 }

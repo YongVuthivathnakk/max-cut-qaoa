@@ -24,9 +24,11 @@ export default function SweepChart({ points, randomGuess, kind }: Props) {
   const lo = Math.min(randomGuess, ...values);
   const hi = Math.max(1, ...values);
   const span = hi - lo || 1;
-  const yMin = lo - span * 0.08, yMax = hi + span * 0.08;
+  const yMin = lo - span * 0.08,
+    yMax = hi + span * 0.08;
 
-  const W = 560, H = 260;
+  const W = 560,
+    H = 260;
   const pad = { top: 16, right: 110, bottom: 40, left: 48 };
   const cw = W - pad.left - pad.right;
   const ch = H - pad.top - pad.bottom;
@@ -36,28 +38,53 @@ export default function SweepChart({ points, randomGuess, kind }: Props) {
 
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
-        aria-label={`Approximation ratio against ${kind === "p" ? "circuit depth p" : "two-qubit error rate p2"}`}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full"
+        role="img"
+        aria-label={`Approximation ratio against ${kind === "p" ? "circuit depth p" : "two-qubit error rate p2"}`}
+      >
         <g transform={`translate(${pad.left},${pad.top})`}>
           {[0, 0.25, 0.5, 0.75, 1].map((f) => {
             const t = yMin + f * (yMax - yMin);
             return (
               <g key={f}>
                 <line x1={0} x2={cw} y1={y(t)} y2={y(t)} stroke="currentColor" strokeOpacity={0.08} />
-                <text x={-6} y={y(t)} textAnchor="end" dominantBaseline="middle" fontSize={10} fill="currentColor" opacity={0.55}>
+                <text
+                  x={-6}
+                  y={y(t)}
+                  textAnchor="end"
+                  dominantBaseline="middle"
+                  fontSize={10}
+                  fill="currentColor"
+                  opacity={0.55}
+                >
                   {t.toFixed(2)}
                 </text>
               </g>
             );
           })}
-          <line x1={0} x2={cw} y1={y(randomGuess)} y2={y(randomGuess)} stroke={SERIES_COLORS.baseline} strokeWidth={1.5} strokeDasharray="5 4" />
-          <text x={cw + 6} y={y(randomGuess)} dominantBaseline="middle" fontSize={10} fill={SERIES_COLORS.baseline}>random guess</text>
+          <line
+            x1={0}
+            x2={cw}
+            y1={y(randomGuess)}
+            y2={y(randomGuess)}
+            stroke={SERIES_COLORS.baseline}
+            strokeWidth={1.5}
+            strokeDasharray="5 4"
+          />
+          <text x={cw + 6} y={y(randomGuess)} dominantBaseline="middle" fontSize={10} fill={SERIES_COLORS.baseline}>
+            random guess
+          </text>
 
           {[...active].reverse().map((s) => (
             <g key={s.key}>
               <path
                 d={points.map((pt, i) => `${i ? "L" : "M"}${x(i)},${y(pt[s.key] as number)}`).join(" ")}
-                fill="none" stroke={s.color} strokeWidth={2} strokeDasharray={s.dash}
+                fill="none"
+                stroke={s.color}
+                strokeWidth={2}
+                strokeDasharray={s.dash}
               />
               {points.map((pt, i) => (
                 <circle key={i} cx={x(i)} cy={y(pt[s.key] as number)} r={3} fill={s.color}>
@@ -79,7 +106,9 @@ export default function SweepChart({ points, randomGuess, kind }: Props) {
           {active.map((s, i) => (
             <g key={s.key} transform={`translate(${cw + 10}, ${i * 16})`}>
               <line x1={0} x2={22} y1={0} y2={0} stroke={s.color} strokeWidth={2} strokeDasharray={s.dash} />
-              <text x={27} dominantBaseline="middle" fontSize={10} fill="currentColor" opacity={0.8}>{s.label}</text>
+              <text x={27} dominantBaseline="middle" fontSize={10} fill="currentColor" opacity={0.8}>
+                {s.label}
+              </text>
             </g>
           ))}
         </g>
