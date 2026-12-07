@@ -187,7 +187,7 @@ export default function ResultsClient() {
                 bitstrings
               </p>
             </Section>
-            <Section title="Partition heatmap">
+            <Section title="Probability heatmap">
               <PartitionHeatmap qaoa={qaoa} />
             </Section>
           </div>
