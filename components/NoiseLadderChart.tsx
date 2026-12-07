@@ -5,7 +5,11 @@ import DataTable from "./DataTable";
 
 export const SERIES_COLORS = { ideal: "#257de0", noisy: "#f47230", mitigated: "#00b894", baseline: "#9c9c9c" };
 
-const MITIGATION_LABELS: Record<string, string> = { readout: "Readout", zne: "ZNE", "readout+zne": "Readout + ZNE" };
+export const MITIGATION_LABELS: Record<string, string> = {
+  readout: "Readout",
+  zne: "ZNE",
+  "readout+zne": "Readout + ZNE",
+};
 
 export default function NoiseLadderChart({ noise }: { noise: NoiseResult }) {
   const bars = [

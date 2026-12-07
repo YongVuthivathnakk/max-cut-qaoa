@@ -8,16 +8,17 @@
     "start": "next start",
     "lint": "eslint",
     "gen:api": "openapi-typescript http://localhost:8000/openapi.json -o lib/openapi.d.ts",
-    "prepare": "husky",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "prepare": "husky"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "lucide-react": "^1.82.0",
     "next": "16.4.6",
+    "prettier": "^3.10.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "shadcn": "^4.23.1",
@@ -30,10 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
     "openapi-typescript": "^7.13.0",
-    "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
@@ -45,8 +43,5 @@
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"
-  ],
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs,json,css,md}": "prettier --write"
-  }
+  ]
 }
