@@ -1,6 +1,7 @@
 "use client";
 
 import type { NoiseConfig, MitigationConfig, ObjectiveConfig } from "@/lib/api";
+import SimulatorPicker, { NOISE_OPTIONS } from "./SimulatorPicker";
 
 interface Props {
   enabled: boolean;
@@ -128,6 +129,12 @@ export default function NoiseSettings({
 
       {active && (
         <div className="flex flex-col gap-4">
+          <SimulatorPicker
+            label="Noise simulator"
+            value={noise.simulator ?? "numpy"}
+            options={NOISE_OPTIONS}
+            onChange={(v) => onNoiseChange({ ...noise, simulator: v })}
+          />
           <div className="flex flex-col gap-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Error rates</span>
             <div className="flex gap-2" role="group" aria-label="Noise presets">

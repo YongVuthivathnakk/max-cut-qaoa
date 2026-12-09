@@ -37,6 +37,7 @@ export default function SweepCard({ request }: { request: SolveRequest }) {
           objective: request.objective,
           restarts: Math.min(request.restarts ?? 5, 5),
           seed: request.seed,
+          simulator: request.simulator ?? "numpy",
           sweep: { kind, values: [...SWEEP_VALUES[kind]] },
         },
         ctrl.signal,

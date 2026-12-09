@@ -194,6 +194,12 @@ export interface components {
              * @default false
              */
             shot_noise_in_optimizer: boolean;
+            /**
+             * Simulator
+             * @default numpy
+             * @enum {string}
+             */
+            simulator: "numpy" | "qiskit_aer";
         };
         /** NoisePoint */
         NoisePoint: {
@@ -246,6 +252,12 @@ export interface components {
              * @default 42
              */
             seed: number;
+            /**
+             * Simulator
+             * @default numpy
+             * @enum {string}
+             */
+            simulator: "numpy" | "pennylane";
             sweep: components["schemas"]["SweepConfig"];
         };
         /** ObjectiveConfig */
@@ -311,12 +323,16 @@ export interface components {
              */
             seed: number;
             /**
+             * Simulator
+             * @default numpy
+             * @enum {string}
+             */
+            simulator: "numpy" | "pennylane";
+            /**
              * Algorithms
              * @default [
              *       "qaoa",
-             *       "brute_force",
-             *       "greedy",
-             *       "local_search"
+             *       "goemans_williamson"
              *     ]
              */
             algorithms: string[];

@@ -63,6 +63,7 @@ const DEFAULT_NOISE: NoiseConfig = {
   shots: 4096,
   train_on: "noisy",
   shot_noise_in_optimizer: false,
+  simulator: "numpy",
 };
 const DEFAULT_MITIGATION: MitigationConfig = {
   readout: true,
@@ -79,6 +80,7 @@ export default function AppShell() {
   const [p, setP] = useState(1);
   const [restarts, setRestarts] = useState(10);
   const [seed, setSeed] = useState(42);
+  const [simulator, setSimulator] = useState<SolveRequest["simulator"]>("numpy");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -112,6 +114,7 @@ export default function AppShell() {
         p,
         restarts,
         seed,
+        simulator,
         algorithms: ALGORITHMS,
         noise: noiseActive ? noise : null,
         mitigation: noiseActive ? mitigation : null,
@@ -166,6 +169,8 @@ export default function AppShell() {
           maxRestarts={noiseEnabled ? MAX_NOISY_RESTARTS : MAX_RESTARTS}
           seed={seed}
           setSeed={setSeed}
+          simulator={simulator}
+          setSimulator={setSimulator}
           onSolve={handleSolve}
           loading={loading}
           nodeCount={graph.nodes.length}
