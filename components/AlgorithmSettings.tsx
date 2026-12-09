@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import SimulatorPicker, { CIRCUIT_OPTIONS, type CircuitSimulator } from "./SimulatorPicker";
 
 interface Props {
   p: number;
@@ -14,6 +15,8 @@ interface Props {
   maxRestarts: number;
   seed: number;
   setSeed: (v: number) => void;
+  simulator: CircuitSimulator;
+  setSimulator: (v: CircuitSimulator) => void;
   onSolve: () => void;
   loading: boolean;
   nodeCount: number;
@@ -28,6 +31,8 @@ export default function AlgorithmSettings({
   maxRestarts,
   seed,
   setSeed,
+  simulator,
+  setSimulator,
   onSolve,
   loading,
   nodeCount,
@@ -79,6 +84,13 @@ export default function AlgorithmSettings({
             />
           </div>
         </div>
+
+        <SimulatorPicker
+          label="Circuit simulator"
+          value={simulator}
+          options={CIRCUIT_OPTIONS}
+          onChange={setSimulator}
+        />
 
         {children}
 

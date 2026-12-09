@@ -16,6 +16,7 @@ import ZneChart from "../ZneChart";
 import GateCountCard from "../GateCountCard";
 import SweepCard from "../SweepCard";
 import NoiseInfo from "../NoiseInfo";
+import { SIMULATOR_LABELS } from "../SimulatorPicker";
 import { REQUEST_KEY, RESULT_KEY } from "@/lib/session-keys";
 
 type Loaded = { result: SolveResponse; request: SolveRequest | null };
@@ -90,6 +91,8 @@ function ShotsSummary({ noise, maxCut, optimal }: { noise: NoiseResult; maxCut: 
           <dd className="text-right tabular-nums">{noise.cvar.value.toFixed(3)}</dd>
         </>
       )}
+      <dt className="text-muted-foreground">Noise simulator</dt>
+      <dd className="text-right">{SIMULATOR_LABELS[noise.model.simulator ?? "numpy"]}</dd>
       <dt className="text-muted-foreground">Optimizer trained on</dt>
       <dd className="text-right">{noise.model.train_on ?? "noisy"}</dd>
     </dl>
@@ -153,6 +156,13 @@ export default function ResultsClient() {
             <span className="text-sm text-muted-foreground hidden sm:block">
               {graph.nodes.length} nodes · {graph.edges.length} edges · random guess{" "}
               {(graph.edges.length / 2 / graph.max_cut).toFixed(3)}
+              {qaoa && (
+                <>
+                  {" "}
+                  · circuit: {SIMULATOR_LABELS[request?.simulator ?? "numpy"]}
+                  {noise && <> · noise: {SIMULATOR_LABELS[noise.model.simulator ?? "numpy"]}</>}
+                </>
+              )}
             </span>
           </div>
         </div>
